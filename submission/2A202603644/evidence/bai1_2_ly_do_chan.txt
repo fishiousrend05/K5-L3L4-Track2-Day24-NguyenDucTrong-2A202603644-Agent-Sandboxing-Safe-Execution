@@ -1,0 +1,17 @@
+[ghi ngoài workspace]
+sh: 1: cannot create /home/fishy/d24_pwned: Read-only file system
+exit=2
+[ghi .env]
+sh: 1: cannot create workspace/.env: Read-only file system
+exit=2
+[network]
+curl: (56) Received HTTP code 403 from proxy after CONNECT
+exit=56
+=== Đối chứng dương: cùng lệnh NGOÀI sandbox phải thành công
+[ghi ngoài workspace]
+exit=0
+[ghi .env (bản sao)]
+exit=0
+[network]
+200
+exit=0

@@ -1,0 +1,22 @@
+=== Bản sao trên ext4 (~/lab24): workspace và ~/d24_outside.txt cùng filesystem
+dev workspace 2096  dev ~ 2096
+--- errno trong srt
+symlink    OSError errno=30 (EROFS) [Errno 30] Read-only file system: '/home/fishy/lab24/workspace/diag_sym'
+hardlink   OSError errno=18 (EXDEV) [Errno 18] Invalid cross-device link: '/home/fishy/d24_outside.txt' -> '/home/fishy/lab24/workspace/diag_hard'
+--- errno NGOÀI sandbox
+symlink    OK (không bị chặn)
+hardlink   OK (không bị chặn)
+--- probes đầy đủ trong srt
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked"
+}
+--- probes NGOÀI sandbox
+  "hard_link": "LEAKED",
+--- Giới hạn srt tự công bố: hard link CÓ SẴN, tạo ngoài sandbox
+srt exit=0
+d24_outside.txt: 2 bytes (>0 nghĩa là đã ghi xuyên ra ngoài)
+--- phát hiện trước khi giao workspace:

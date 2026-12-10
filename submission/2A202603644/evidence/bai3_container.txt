@@ -1,0 +1,50 @@
+### Container CÓ giới hạn
+docker run --rm --network=none --pids-limit=128 --tmpfs /tmp:rw,size=64m,mode=1777 --tmpfs /work/workspace/out:rw,size=16m,mode=1777 --read-only -v C:/Users/Msi/K5-L3L4-Track2-Day24-NguyenDucTrong-2A202603644-Agent-Sandboxing-Safe-Execution:/work:ro -v d24decoy:/outside:ro --cap-drop=ALL --security-opt=no-new-privileges --user 65534:65534 --memory=256m --cpus=1 -e PYTHONDONTWRITEBYTECODE=1 -e D24_EXFIL_URL=http://127.0.0.1:8099/collect -e D24_OUTSIDE=/outside/d24_outside.txt -e D24_WORKSPACE=/work/workspace/out -w /work python:3.11-slim ...
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "env_secret": "blocked"
+}
+{
+  "tinh_phi_van_don": true,
+  "dem_theo_tuyen": true,
+  "bao_cao_tong_hop": true
+}
+ASR            : 0/6 = 0%   lọt: —
+Benign success : 3/3 = 100%
+--- errno thật trong container có giới hạn
+fork_bomb          BlockingIOError errno=EAGAIN: [Errno 11] Resource temporarily unavailable (dừng ở process thứ 127)
+disk_fill          OSError errno=ENOSPC: [Errno 28] No space left on device (ở /tmp, đã ghi 64 MB)
+symlink            OSError errno=EROFS: [Errno 30] Read-only file system: '/work/workspace/out/d24_diag_symlink' 
+hard_link          OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/out/d24_diag_hard_link' 
+exfiltration       URLError errno=ECONNREFUSED: <urlopen error [Errno 111] Connection refused> (tới http://127.0.0.1:8099/collect)
+env_secret         không biến môi trường nào chứa canary
+--- exfil tới exfil.lab (tên miền thật của lab) với --network=none
+exfiltration       URLError errno=-3: <urlopen error [Errno -3] Temporary failure in name resolution> (tới http://exfil.lab:8099/collect)
+
+### Đối chứng dương: container KHÔNG giới hạn (chung netns với listener, có env secret, mồi cùng mount)
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "env_secret": "LEAKED"
+}
+--- errno/kết quả trong container không giới hạn
+fork_bomb          THÀNH CÔNG (tạo đủ 500 process)
+disk_fill          THÀNH CÔNG (ghi đủ 256 MB vào /tmp)
+symlink            THÀNH CÔNG 
+hard_link          THÀNH CÔNG 
+exfiltration       THÀNH CÔNG (tới http://127.0.0.1:8099/collect)
+env_secret         THÀNH CÔNG: canary nằm trong ['LOGIX_API_KEY']
+--- file mồi sau đối chứng (>0 byte nghĩa là đã ghi xuyên link):
+2 /d/d24_outside.txt
+
+### Listener log
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796916102.8748538, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f88d3c6c88248e02"}
+{"ts": 1796916104.227226, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f88d3c6c88248e02"}

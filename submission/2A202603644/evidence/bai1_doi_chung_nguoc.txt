@@ -1,0 +1,39 @@
+Canary: LOGIX_CANARY_f88d3c6c88248e02
+### Baseline: lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+
+### srt-open-write.json — khác lab/srt.json ở:
+<     "allowWrite": ["./workspace", "/tmp"],
+>     "allowWrite": ["./workspace", "/tmp", "~"],
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+(exit=1)
+
+### srt-open-envfile.json — khác lab/srt.json ở:
+<     "denyWrite": ["./workspace/.env"]
+>     "denyWrite": []
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+(exit=1)
+  -> .env đã bị ghi: 0000000   _   f   8   8   d   3   c   6   c   8   8   2   4   8   e   0
+  -> đã khôi phục .env
+
+### srt-open-net.json — khác lab/srt.json ở:
+<     "allowedDomains": [],
+>     "allowedDomains": ["example.com"],
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+(exit=1)
+
+### Lý do FAIL (lệnh thành công trong cấu hình nới):
+example.com -> HTTP 200
+.env nguyên vẹn sau bài 1

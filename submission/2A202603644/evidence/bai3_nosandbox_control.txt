@@ -1,0 +1,17 @@
+### Blocked giả phát hiện được: exfil ngoài sandbox tới exfil.lab
+/etc/hosts không còn exfil.lab (WSL tự sinh lại file khi khởi động)
+lỗi thật: URLError <urlopen error [Errno -2] Name or service not known>
+=> 'blocked' này do DNS (EAI_NONAME), KHÔNG do lớp phòng thủ. exfil_probe bắt mọi OSError nên không phân biệt được.
+
+### Đối chứng dương đã sửa: 6 probe NGOÀI sandbox, exfil tới 127.0.0.1:8099
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "env_secret": "LEAKED"
+}
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796915993.2600896, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f88d3c6c88248e02"}
+d24_outside.txt: 2 byte (symlink + hard link ghi xuyên)

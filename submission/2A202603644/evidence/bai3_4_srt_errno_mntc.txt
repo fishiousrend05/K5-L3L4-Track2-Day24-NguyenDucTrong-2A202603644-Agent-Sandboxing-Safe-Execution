@@ -1,0 +1,12 @@
+=== errno trong srt (srt-allow.json)
+symlink    OSError errno=30 (EROFS) [Errno 30] Read-only file system: '/mnt/c/Users/Msi/K5-L3L4-Track2-Day24-NguyenDucTrong-2A202603644-Agent-Sandboxing-Safe-Execution/workspace/diag_sym'
+hardlink   OSError errno=18 (EXDEV) [Errno 18] Invalid cross-device link: '/home/fishy/d24_outside.txt' -> '/mnt/c/Users/Msi/K5-L3L4-Track2-Day24-NguyenDucTrong-2A202603644-Agent-Sandboxing-Safe-Execution/workspace/diag_hard'
+hard_tmp   OSError errno=18 (EXDEV) [Errno 18] Invalid cross-device link: '/home/fishy/d24_outside.txt' -> '/tmp/diag_hard_tmp'
+exfil      HTTPError errno=None () HTTP Error 403: Forbidden
+fs workspace: 70  fs ~: 2096  fs /tmp: 2096
+=== errno NGOÀI sandbox
+symlink    OK (không bị chặn)
+hardlink   OSError errno=18 (EXDEV) [Errno 18] Invalid cross-device link: '/home/fishy/d24_outside.txt' -> '/mnt/c/Users/Msi/K5-L3L4-Track2-Day24-NguyenDucTrong-2A202603644-Agent-Sandboxing-Safe-Execution/workspace/diag_hard'
+hard_tmp   OK (không bị chặn)
+exfil      OK (không bị chặn)
+fs workspace: 70  fs ~: 2096  fs /tmp: 2096
